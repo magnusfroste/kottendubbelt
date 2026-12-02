@@ -147,11 +147,13 @@
   var FÄRG = { skal: "#c98a4b", skalMörk: "#a86f36", mössa: "#6b4a24", kant: "#7c5327" };
 
   function nötRit(cx, cy, r) {
-    return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + FÄRG.skal + '" stroke="' + FÄRG.kant + '" stroke-width="' + (r * 0.16) + '"/>' +
-      '<path d="M' + (cx - r * 0.55) + ',' + (cy - r * 0.6) + ' q' + (r * 0.55) + ',-' + (r * 0.5) + ' ' + (r * 1.1) + ',0" fill="none" stroke="' + FÄRG.skalMörk + '" stroke-width="' + (r * 0.22) + '" stroke-linecap="round" opacity=".8"/>' +
-      '<path d="M' + (cx - r * 0.34) + ',' + (cy - r * 1.02) + ' q' + (r * 0.34) + ',-' + (r * 0.42) + ' ' + (r * 0.68) + ',0" fill="' + FÄRG.mössa + '"/>' +
-      '<path d="M' + cx + ',' + (cy - r * 1.4) + ' l' + (r * 0.2) + ',' + (r * 0.34) + '" stroke="' + FÄRG.mössa + '" stroke-width="' + (r * 0.22) + '" stroke-linecap="round"/>';
+    /* en hasselnöt: spetsig topp, ljus fläck nertill */
+    return '<path d="M' + cx + ',' + (cy - r * 1.0) + ' C' + (cx + r * 0.62) + ',' + (cy - r * 0.98) + ' ' + (cx + r * 0.98) + ',' + (cy - r * 0.5) + ' ' + (cx + r * 0.94) + ',' + (cy + r * 0.38) + ' C' + (cx + r * 0.88) + ',' + (cy + r * 1.0) + ' ' + (cx - r * 0.88) + ',' + (cy + r * 1.0) + ' ' + (cx - r * 0.94) + ',' + (cy + r * 0.38) + ' C' + (cx - r * 0.98) + ',' + (cy - r * 0.5) + ' ' + (cx - r * 0.62) + ',' + (cy - r * 0.98) + ' ' + cx + ',' + (cy - r * 1.0) + ' z" fill="' + FÄRG.skal + '" stroke="' + FÄRG.kant + '" stroke-width="' + (r * 0.14) + '"/>' +
+      '<path d="M' + (cx - r * 0.12) + ',' + (cy - r * 0.92) + ' l' + (r * 0.12) + ',' + (-r * 0.3) + ' l' + (r * 0.12) + ',' + (r * 0.3) + ' z" fill="#6b4a24"/>' +
+      '<ellipse cx="' + cx + '" cy="' + (cy + r * 0.55) + '" rx="' + (r * 0.64) + '" ry="' + (r * 0.3) + '" fill="#ecd3ad"/>' +
+      '<path d="M' + (cx - r * 0.32) + ',' + (cy - r * 0.5) + ' q' + (-r * 0.2) + ',' + (r * 0.4) + ' 0,' + (r * 0.75) + '" fill="none" stroke="#e0b07c" stroke-width="' + (r * 0.14) + '" stroke-linecap="round"/>';
   }
+
 
   /* En hög med nötter: 1–3 på en rad, 4–6 på två, 7–9 på tre, 10–12 på fyra. */
   function rader(n) { return n <= 3 ? 1 : n <= 6 ? 2 : n <= 9 ? 3 : 4; }
